@@ -1,0 +1,196 @@
+import type { EffectParams, EffectPreset } from './types';
+
+function makeEffect(
+  id: string,
+  name: string,
+  category: string,
+  description: string,
+  params: EffectParams
+): EffectPreset {
+  return { id, name, category, description, params };
+}
+
+export const EFFECT_CATEGORIES = [
+  'All',
+  'Cinematic',
+  'Vintage & Retro',
+  'VHS & Glitch',
+  'RGB Split & Chromatic',
+  'Neon & Glow',
+  'Black & White',
+  'Colour Grading',
+  'Blur & Focus',
+  'Film Grain & Noise',
+  'Portrait',
+  'Nature & Landscape',
+  'Social Media',
+  'Professional Colour',
+] as const;
+
+export const EFFECTS_CATALOG: EffectPreset[] = [
+  // 1. Cinematic (10)
+  makeEffect('cin_teal_orange', 'Teal & Orange', 'Cinematic', 'Blockbuster complementary teal shadows and warm skin highlights.', { contrast: 18, saturation: 14, shadowsTint: '#0d9488', highlightsTint: '#f97316', tintStrength: 0.28, vignette: 0.25 }),
+  makeEffect('cin_anamorphic_film', 'Anamorphic Film', 'Cinematic', '2.39:1 letterbox bars with rich contrast and subtle optical halation.', { contrast: 22, saturation: -8, letterbox: 0.12, glow: 0.18, grain: 0.12, vignette: 0.3 }),
+  makeEffect('cin_movie_contrast', 'Movie Contrast', 'Cinematic', 'Deep crushed blacks with rolled-off cinema highlights.', { contrast: 32, brightness: -4, saturation: -5, vignette: 0.22 }),
+  makeEffect('cin_amber_drama', 'Cinematic Amber', 'Cinematic', 'Warm amber atmospheric wash for dramatic storytelling.', { temperature: 36, contrast: 15, tintColor: '#d97706', tintStrength: 0.16, vignette: 0.28 }),
+  makeEffect('cin_cobalt_night', 'Cinematic Blue', 'Cinematic', 'Cool steel-blue night grading for thriller scenes.', { temperature: -42, contrast: 20, brightness: -8, tintColor: '#1d4ed8', tintStrength: 0.2, vignette: 0.32 }),
+  makeEffect('cin_dramatic_noir', 'Dramatic Thriller', 'Cinematic', 'High-tension low-saturation grade with sharp micro-contrast.', { contrast: 38, saturation: -42, sharpen: 0.35, vignette: 0.42 }),
+  makeEffect('cin_moody_forest', 'Moody Slate', 'Cinematic', 'Desaturated greens and deep slate shadows.', { saturation: -28, contrast: 14, brightness: -6, shadowsTint: '#334155', tintStrength: 0.22 }),
+  makeEffect('cin_blockbuster_gold', 'Blockbuster Gold', 'Cinematic', 'Sun-drenched epic cinema grade with golden highlights.', { temperature: 28, saturation: 18, contrast: 16, highlightsTint: '#eab308', tintStrength: 0.2 }),
+  makeEffect('cin_indie_matte', 'Indie Matte Film', 'Cinematic', 'Lifted blacks and gentle pastel curve.', { contrast: -12, brightness: 8, saturation: -14, grain: 0.16 }),
+  makeEffect('cin_imax_punch', 'Large Format Punch', 'Cinematic', 'Crisp detail with balanced dynamic contrast.', { contrast: 24, sharpen: 0.45, saturation: 10, vignette: 0.15 }),
+
+  // 2. Vintage & Retro (10)
+  makeEffect('vin_retro_70s', 'Retro 70s', 'Vintage & Retro', 'Warm kodachrome fade with golden sepia undertone.', { sepia: 32, temperature: 26, contrast: -8, saturation: -12, grain: 0.22 }),
+  makeEffect('vin_retro_80s', 'Retro 80s', 'Vintage & Retro', 'Punched magenta-cyan retro camcorder color.', { contrast: 20, saturation: 28, hue: -12, tintColor: '#db2777', tintStrength: 0.14, scanlines: 0.15 }),
+  makeEffect('vin_retro_90s', 'Retro 90s', 'Vintage & Retro', 'Cool green-tinted disposable camera look.', { saturation: -10, contrast: 12, shadowsTint: '#15803d', tintStrength: 0.18, grain: 0.26 }),
+  makeEffect('vin_polaroid_600', 'Polaroid Fade', 'Vintage & Retro', 'Milky shadows and warm faded instant film highlights.', { sepia: 24, contrast: -16, brightness: 10, vignette: 0.34, grain: 0.18 }),
+  makeEffect('vin_old_movie', '1920s Silent Film', 'Vintage & Retro', 'Heavy sepia flicker with classic vignette and grain.', { grayscale: 0.85, sepia: 65, contrast: 26, grain: 0.48, vignette: 0.52 }),
+  makeEffect('vin_lomo_cross', 'Lomo Vignette', 'Vintage & Retro', 'Saturated midtones with dark optical corner falloff.', { saturation: 34, contrast: 24, vignette: 0.58, hue: 8 }),
+  makeEffect('vin_toy_camera', 'Toy Camera', 'Vintage & Retro', 'Soft edges, chromatic fringe, and vivid plastic lens colors.', { saturation: 25, chromaticOffset: 4, blur: 1, vignette: 0.48 }),
+  makeEffect('vin_daguerreotype', 'Antique Plate', 'Vintage & Retro', 'Muted bronze-silver antique photographic finish.', { grayscale: 0.9, sepia: 42, contrast: 30, brightness: -6, grain: 0.35 }),
+  makeEffect('vin_super8', 'Super 8mm', 'Vintage & Retro', 'Warm home-movie film stock with pronounced grain.', { temperature: 22, contrast: 14, saturation: 12, grain: 0.42, letterbox: 0.08 }),
+  makeEffect('vin_faded_postcard', 'Faded Postcard', 'Vintage & Retro', 'Sun-bleached travel memory look.', { brightness: 12, contrast: -18, saturation: -24, sepia: 20 }),
+
+  // 3. VHS & Glitch (10)
+  makeEffect('vhs_tape_wear', 'VHS Tape', 'VHS & Glitch', 'Analog tape scanlines, chroma bleed, and noise.', { scanlines: 0.42, chromaticOffset: 5, saturation: -12, grain: 0.28, blur: 0.8 }),
+  makeEffect('vhs_digital_glitch', 'Digital Glitch', 'VHS & Glitch', 'Horizontal macroblock tearing and frame offset.', { glitchAmount: 0.45, chromaticOffset: 6, contrast: 18 }),
+  makeEffect('vhs_crt_monitor', 'CRT Monitor', 'VHS & Glitch', 'Phosphor scanline grid with subtle bloom.', { scanlines: 0.65, glow: 0.25, contrast: 22, vignette: 0.3 }),
+  makeEffect('vhs_datamosh', 'Datamosh Smear', 'VHS & Glitch', 'Heavy compression block artifact aesthetic.', { glitchAmount: 0.72, pixelate: 6, saturation: 24 }),
+  makeEffect('vhs_signal_noise', 'Signal Interference', 'VHS & Glitch', 'Static snow and RF sync jitter.', { glitchAmount: 0.35, grain: 0.55, scanlines: 0.3, grayscale: 0.3 }),
+  makeEffect('vhs_pixel_mosaic', '8-Bit Pixelation', 'VHS & Glitch', 'Crisp retro mosaic pixel grid.', { pixelate: 10, contrast: 12, saturation: 15 }),
+  makeEffect('vhs_arcade_scan', 'Arcade CRT', 'VHS & Glitch', 'High-saturation arcade cabinet phosphor lines.', { scanlines: 0.5, saturation: 38, contrast: 25, glow: 0.22 }),
+  makeEffect('vhs_tracking_error', 'VHS Tracking', 'VHS & Glitch', 'Shifted chroma and heavy tape distortion.', { glitchAmount: 0.58, chromaticOffset: 9, scanlines: 0.48, sepia: 12 }),
+  makeEffect('vhs_cyber_static', 'Cyber Static', 'VHS & Glitch', 'Cool electric distortion with digital grain.', { glitchAmount: 0.4, grain: 0.45, temperature: -30, chromaticOffset: 4 }),
+  makeEffect('vhs_micro_mosaic', 'Micro Block', 'VHS & Glitch', 'Fine 4px digital sensor block texture.', { pixelate: 4, sharpen: 0.3, contrast: 14 }),
+
+  // 4. RGB Split & Chromatic (10)
+  makeEffect('rgb_classic_split', 'RGB Split', 'RGB Split & Chromatic', 'Horizontal red/blue channel separation.', { chromaticOffset: 8, contrast: 10 }),
+  makeEffect('rgb_prism_shift', 'Prism Shift', 'RGB Split & Chromatic', 'Wide spectral refraction offset.', { chromaticOffset: 14, saturation: 22, glow: 0.15 }),
+  makeEffect('rgb_anamorphic_fringe', 'Lens Fringe', 'RGB Split & Chromatic', 'Subtle vintage glass chromatic aberration.', { chromaticOffset: 4, vignette: 0.22 }),
+  makeEffect('rgb_shockwave', 'Chromatic Shock', 'RGB Split & Chromatic', 'Extreme RGB offset with boosted contrast.', { chromaticOffset: 18, contrast: 28, saturation: 18 }),
+  makeEffect('rgb_3d_anaglyph', 'Red-Cyan 3D', 'RGB Split & Chromatic', 'Classic stereoscopic red/cyan offset look.', { chromaticOffset: 12, grayscale: 0.65, contrast: 20 }),
+  makeEffect('rgb_vapor_shift', 'Vapor Split', 'RGB Split & Chromatic', 'Magenta-cyan chromatic drift.', { chromaticOffset: 10, hue: -25, saturation: 32, glow: 0.2 }),
+  makeEffect('rgb_micro_aberration', 'Micro Aberration', 'RGB Split & Chromatic', 'Precision 2px optical edge split.', { chromaticOffset: 2, sharpen: 0.25 }),
+  makeEffect('rgb_neon_bleed', 'Neon Bleed', 'RGB Split & Chromatic', 'Chromatic split paired with luminous bloom.', { chromaticOffset: 9, glow: 0.45, saturation: 26 }),
+  makeEffect('rgb_glitch_prism', 'Glitch Prism', 'RGB Split & Chromatic', 'Combined RGB shift and scan-slice glitch.', { chromaticOffset: 11, glitchAmount: 0.32, contrast: 16 }),
+  makeEffect('rgb_hue_refract', 'Hue Refraction', 'RGB Split & Chromatic', 'Rotated color spectrum with channel shift.', { chromaticOffset: 7, hue: 48, saturation: 28 }),
+
+  // 5. Neon & Glow (10)
+  makeEffect('neo_cyberpunk', 'Cyberpunk', 'Neon & Glow', 'Electric cyan/magenta contrast with luminous bloom.', { contrast: 30, saturation: 42, glow: 0.42, shadowsTint: '#06b6d4', highlightsTint: '#ec4899', tintStrength: 0.28 }),
+  makeEffect('neo_neon_blue', 'Neon Blue', 'Neon & Glow', 'Deep cobalt night wash with electric blue glow.', { tintColor: '#2563eb', tintStrength: 0.34, glow: 0.38, contrast: 24, temperature: -45 }),
+  makeEffect('neo_neon_pink', 'Neon Pink', 'Neon & Glow', 'Vibrant rose-magenta night glow.', { tintColor: '#db2777', tintStrength: 0.34, glow: 0.38, contrast: 22, saturation: 24 }),
+  makeEffect('neo_electric_violet', 'Electric Pulse', 'Neon & Glow', 'High-energy ultraviolet night grade.', { tintColor: '#7c3aed', tintStrength: 0.3, glow: 0.4, contrast: 28, saturation: 30 }),
+  makeEffect('neo_night_lights', 'Night Lights', 'Neon & Glow', 'Boosted specular city light bloom.', { glow: 0.52, brightness: -5, contrast: 26, saturation: 20 }),
+  makeEffect('neo_light_leak', 'Amber Light Leak', 'Neon & Glow', 'Warm edge flare wash across highlights.', { glow: 0.35, temperature: 32, highlightsTint: '#f59e0b', tintStrength: 0.26, contrast: 10 }),
+  makeEffect('neo_laser_lime', 'Laser Acid', 'Neon & Glow', 'Sharp emerald-lime neon highlight glow.', { tintColor: '#10b981', tintStrength: 0.28, glow: 0.36, contrast: 26, hue: 15 }),
+  makeEffect('neo_dream_halation', 'Dream Halation', 'Neon & Glow', 'Soft pro-mist filter highlight bloom.', { glow: 0.48, contrast: -6, brightness: 6, blur: 0.6 }),
+  makeEffect('neo_synthwave', 'Synthwave Sunset', 'Neon & Glow', 'Retro-futuristic purple-orange gradient wash.', { shadowsTint: '#6d28d9', highlightsTint: '#fb923c', tintStrength: 0.32, saturation: 36, scanlines: 0.18 }),
+  makeEffect('neo_studio_rim', 'Luminous Rim', 'Neon & Glow', 'Clean crisp highlight bloom without hue shift.', { glow: 0.32, sharpen: 0.2, contrast: 14 }),
+
+  // 6. Black & White (10)
+  makeEffect('bw_pure_mono', 'Pure Monochrome', 'Black & White', 'Balanced neutral grayscale conversion.', { grayscale: 1, contrast: 10 }),
+  makeEffect('bw_high_noir', 'Film Noir B&W', 'Black & White', 'Stark dramatic monochrome with deep shadows.', { grayscale: 1, contrast: 48, brightness: -6, vignette: 0.4 }),
+  makeEffect('bw_silver_gelatin', 'Silver Gelatin', 'Black & White', 'Rich darkroom tonal range with subtle grain.', { grayscale: 1, contrast: 28, grain: 0.22, sharpen: 0.2 }),
+  makeEffect('bw_soft_gray', 'Soft Fade B&W', 'Black & White', 'Low-contrast airy grayscale look.', { grayscale: 1, contrast: -18, brightness: 12 }),
+  makeEffect('bw_tri_x', 'Tri-X 400 Film', 'Black & White', 'Punchy street photography B&W with crisp grain.', { grayscale: 1, contrast: 36, grain: 0.34, sharpen: 0.3 }),
+  makeEffect('bw_selenium_tone', 'Selenium Tone', 'Black & White', 'Cool archival monochrome with faint slate tint.', { grayscale: 0.94, shadowsTint: '#475569', tintStrength: 0.16, contrast: 22 }),
+  makeEffect('bw_platinum_print', 'Platinum Print', 'Black & White', 'Warm ivory-charcoal fine-art monochrome.', { grayscale: 0.92, sepia: 14, contrast: 16, brightness: 4 }),
+  makeEffect('bw_high_key', 'High-Key Mono', 'Black & White', 'Bright luminous whites for clean portraits.', { grayscale: 1, brightness: 24, contrast: 12 }),
+  makeEffect('bw_hard_threshold', 'Ink Threshold', 'Black & White', 'Graphic high-contrast 2-tone ink poster.', { grayscale: 1, contrast: 85, posterize: 2 }),
+  makeEffect('bw_documentary', 'Documentary B&W', 'Black & White', 'Truthful journalistic monochrome with clarity.', { grayscale: 1, contrast: 20, sharpen: 0.35, vignette: 0.18 }),
+
+  // 7. Colour Grading (15)
+  makeEffect('col_sepia_warm', 'Classic Sepia', 'Colour Grading', 'Traditional warm brown archival tone.', { sepia: 78, contrast: 10 }),
+  makeEffect('col_golden_hour', 'Golden Hour', 'Colour Grading', 'Late afternoon sun warmth and rich glow.', { temperature: 42, saturation: 18, glow: 0.2, brightness: 6 }),
+  makeEffect('col_sunset_coral', 'Sunset Coral', 'Colour Grading', 'Warm coral-magenta dusk highlights.', { temperature: 34, tintColor: '#fb7185', tintStrength: 0.22, contrast: 12 }),
+  makeEffect('col_arctic_ice', 'Arctic Frost', 'Colour Grading', 'Crisp icy cyan-blue winter atmosphere.', { temperature: -48, brightness: 10, saturation: -14, tintColor: '#38bdf8', tintStrength: 0.18 }),
+  makeEffect('col_autumn_amber', 'Autumn Foliage', 'Colour Grading', 'Rich burnt-orange and copper earth tones.', { temperature: 32, saturation: 24, hue: -8, contrast: 14 }),
+  makeEffect('col_winter_slate', 'Winter Mute', 'Colour Grading', 'Cool overcast winter slate.', { temperature: -30, saturation: -32, contrast: 8, brightness: 4 }),
+  makeEffect('col_summer_pop', 'Summer Vibrance', 'Colour Grading', 'Bright energetic sunlit color saturation.', { saturation: 32, brightness: 10, temperature: 16, contrast: 10 }),
+  makeEffect('col_spring_pastel', 'Spring Blossom', 'Colour Grading', 'Airy bright greens and soft pinks.', { brightness: 14, contrast: -10, saturation: 14, tintColor: '#f9a8d4', tintStrength: 0.12 }),
+  makeEffect('col_rose_quartz', 'Rose Quartz', 'Colour Grading', 'Delicate blush pink aesthetic wash.', { tintColor: '#f43f5e', tintStrength: 0.2, saturation: -8, brightness: 8 }),
+  makeEffect('col_lavender_mist', 'Lavender Mist', 'Colour Grading', 'Soft violet-blue editorial wash.', { tintColor: '#a78bfa', tintStrength: 0.22, contrast: -6, brightness: 6 }),
+  makeEffect('col_emerald_cinema', 'Emerald Tone', 'Colour Grading', 'Lush deep emerald green midtones.', { tintColor: '#059669', tintStrength: 0.22, contrast: 16, saturation: 10 }),
+  makeEffect('col_deep_ocean', 'Deep Ocean', 'Colour Grading', 'Rich teal-aquamarine underwater feel.', { tintColor: '#0284c7', tintStrength: 0.28, temperature: -36, contrast: 14 }),
+  makeEffect('col_peach_cream', 'Peach Cream', 'Colour Grading', 'Soft warm skin-flattering peach grade.', { temperature: 22, brightness: 10, contrast: -8, highlightsTint: '#fdba74', tintStrength: 0.2 }),
+  makeEffect('col_crimson_dusk', 'Crimson Dusk', 'Colour Grading', 'Bold ruby-red evening mood.', { tintColor: '#dc2626', tintStrength: 0.24, contrast: 20, brightness: -6 }),
+  makeEffect('col_neutral_clean', 'Neutral Balance', 'Colour Grading', 'True-to-life clean white balance.', { contrast: 6, saturation: 4, sharpen: 0.15 }),
+
+  // 8. Blur & Focus (10)
+  makeEffect('blr_soft_focus', 'Soft Focus', 'Blur & Focus', 'Gentle dreamy optical softness.', { blur: 2.5, glow: 0.15 }),
+  makeEffect('blr_gaussian_heavy', 'Gaussian Blur', 'Blur & Focus', 'Smooth out-of-focus background blur.', { blur: 8 }),
+  makeEffect('blr_motion_streak', 'Motion Blur', 'Blur & Focus', 'Directional horizontal speed blur.', { motionBlur: 0.75, sharpen: 0.1 }),
+  makeEffect('blr_radial_spin', 'Radial Blur', 'Blur & Focus', 'Center-focused radial zoom blur.', { radialBlur: 0.65 }),
+  makeEffect('blr_zoom_burst', 'Zoom Burst', 'Blur & Focus', 'Dynamic inward speed blur with punch.', { radialBlur: 0.85, contrast: 14 }),
+  makeEffect('blr_dream_glow', 'Dream Blur', 'Blur & Focus', 'Ethereal bright bloom with soft blur.', { blur: 3.5, glow: 0.45, brightness: 10 }),
+  makeEffect('blr_tilt_shift', 'Miniature Blur', 'Blur & Focus', 'Selective focus feel with boosted color.', { blur: 2, saturation: 28, contrast: 16, vignette: 0.3 }),
+  makeEffect('blr_vignette_focus', 'Vignette Focus', 'Blur & Focus', 'Darkened perimeter framing the center.', { vignette: 0.68, contrast: 10 }),
+  makeEffect('blr_crisp_sharpen', 'Ultra Sharpen', 'Blur & Focus', 'High-clarity edge and texture micro-sharpening.', { sharpen: 0.85, contrast: 8 }),
+  makeEffect('blr_frost_glass', 'Frosted Glass', 'Blur & Focus', 'Heavy translucent frosted diffusion.', { blur: 14, brightness: 12, contrast: -14 }),
+
+  // 9. Film Grain & Noise (10)
+  makeEffect('grn_fine_35mm', '35mm Fine Grain', 'Film Grain & Noise', 'Subtle organic silver halide film grain.', { grain: 0.24, contrast: 8 }),
+  makeEffect('grn_16mm_doc', '16mm Grit', 'Film Grain & Noise', 'Textured documentary film grain.', { grain: 0.44, contrast: 16, saturation: -12 }),
+  makeEffect('grn_high_iso', 'High ISO Night', 'Film Grain & Noise', 'Raw low-light sensor noise texture.', { grain: 0.56, brightness: 6, contrast: 14 }),
+  makeEffect('grn_dust_scratches', 'Archival Grain', 'Film Grain & Noise', 'Heavy vintage texture with warm cast.', { grain: 0.62, sepia: 24, vignette: 0.35 }),
+  makeEffect('grn_sand_matte', 'Matte Texture', 'Film Grain & Noise', 'Fine tactile print paper texture.', { grain: 0.3, contrast: -6, saturation: -8 }),
+  makeEffect('grn_mono_noise', 'Monochrome Grain', 'Film Grain & Noise', 'Pure grayscale film grain overlay.', { grain: 0.4, grayscale: 0.85, contrast: 18 }),
+  makeEffect('grn_cinema_400', 'Cinema 400T', 'Film Grain & Noise', 'Tungsten motion picture stock texture.', { grain: 0.28, temperature: -16, contrast: 14 }),
+  makeEffect('grn_cinema_800', 'Cinema 800T', 'Film Grain & Noise', 'Night halation paired with 800-speed grain.', { grain: 0.38, glow: 0.24, temperature: -12, contrast: 18 }),
+  makeEffect('grn_rough_print', 'Newspaper Print', 'Film Grain & Noise', 'Coarse halftone-like newsprint grain.', { grain: 0.52, halftone: 0.35, grayscale: 0.75, contrast: 28 }),
+  makeEffect('grn_subtle_organic', 'Organic Sensor', 'Film Grain & Noise', 'Minimal filmic life for digital footage.', { grain: 0.14, sharpen: 0.15 }),
+
+  // 10. Portrait (10)
+  makeEffect('prt_soft_skin', 'Soft Skin', 'Portrait', 'Gentle skin smoothing with natural highlight rolloff.', { blur: 0.9, brightness: 8, contrast: -6, temperature: 10 }),
+  makeEffect('prt_beauty_glow', 'Beauty Glow', 'Portrait', 'Luminous portrait glow with warm skin tones.', { glow: 0.28, brightness: 10, temperature: 14, saturation: 8, blur: 0.7 }),
+  makeEffect('prt_wedding_airy', 'Wedding Airy', 'Portrait', 'Bright pastel highlights for romantic scenes.', { brightness: 16, contrast: -10, saturation: -6, glow: 0.22, temperature: 12 }),
+  makeEffect('prt_fashion_editorial', 'Fashion Editorial', 'Portrait', 'Crisp magazine contrast and sculpted tones.', { contrast: 26, sharpen: 0.4, saturation: -14, vignette: 0.22 }),
+  makeEffect('prt_studio_key', 'Studio Key Light', 'Portrait', 'Balanced studio brightness and crisp eyes.', { brightness: 12, contrast: 16, sharpen: 0.35, vignette: 0.18 }),
+  makeEffect('prt_warm_natural', 'Warm Portrait', 'Portrait', 'Flattering golden undertone for natural light.', { temperature: 20, saturation: 10, contrast: 6, brightness: 6 }),
+  makeEffect('prt_porcelain', 'Porcelain Clean', 'Portrait', 'Cool luminous clean studio complexion.', { temperature: -10, brightness: 14, contrast: 8, saturation: -10 }),
+  makeEffect('prt_bronze_tan', 'Sun-Kissed', 'Portrait', 'Rich golden-bronze summer complexion.', { temperature: 30, saturation: 16, contrast: 12, sepia: 12 }),
+  makeEffect('prt_headshot_pro', 'Executive Headshot', 'Portrait', 'Neutral accurate skin tones with sharp detail.', { sharpen: 0.45, contrast: 14, vignette: 0.15 }),
+  makeEffect('prt_vintage_glamour', 'Classic Glamour', 'Portrait', 'Soft focus monochrome portrait glow.', { grayscale: 1, glow: 0.32, blur: 1.1, contrast: 18, vignette: 0.32 }),
+
+  // 11. Nature & Landscape (10)
+  makeEffect('nat_vivid_earth', 'Vivid Landscape', 'Nature & Landscape', 'Deep skies and lush vibrant foliage.', { saturation: 30, contrast: 18, sharpen: 0.3 }),
+  makeEffect('nat_alpine_crisp', 'Alpine Crisp', 'Nature & Landscape', 'Cool mountain air clarity and sharp ridges.', { temperature: -18, sharpen: 0.55, contrast: 20, saturation: 12 }),
+  makeEffect('nat_tropical_aqua', 'Tropical Waters', 'Nature & Landscape', 'Boosted turquoise water and warm sand.', { saturation: 28, hue: -6, temperature: 14, brightness: 8 }),
+  makeEffect('nat_desert_ochre', 'Desert Canyon', 'Nature & Landscape', 'Rich terracotta and warm sandstone contrast.', { temperature: 36, contrast: 22, saturation: 20, sepia: 10 }),
+  makeEffect('nat_misty_pine', 'Misty Forest', 'Nature & Landscape', 'Deep evergreens with atmospheric haze.', { shadowsTint: '#064e3b', tintStrength: 0.2, contrast: 10, saturation: -10, glow: 0.14 }),
+  makeEffect('nat_aurora_night', 'Aurora Sky', 'Nature & Landscape', 'Vivid emerald-violet night sky boost.', { saturation: 44, contrast: 26, temperature: -24, glow: 0.28 }),
+  makeEffect('nat_waterfall_silk', 'Cool Cascade', 'Nature & Landscape', 'Clean cool blue water and crisp rocks.', { temperature: -22, contrast: 18, sharpen: 0.4, saturation: 14 }),
+  makeEffect('nat_meadow_sun', 'Sunlit Meadow', 'Nature & Landscape', 'Warm yellow-green morning dew glow.', { temperature: 24, brightness: 10, saturation: 22, glow: 0.18 }),
+  makeEffect('nat_storm_front', 'Storm Clouds', 'Nature & Landscape', 'Dramatic dark sky contrast and clarity.', { contrast: 40, brightness: -10, saturation: -18, sharpen: 0.45, vignette: 0.3 }),
+  makeEffect('nat_horizon_hdr', 'Landscape HDR', 'Nature & Landscape', 'Balanced shadow recovery and sky punch.', { contrast: 28, brightness: 6, saturation: 24, sharpen: 0.5 }),
+
+  // 12. Social Media (10)
+  makeEffect('soc_vlog_clean', 'Clean Vlog', 'Social Media', 'Bright crisp everyday creator look.', { brightness: 10, contrast: 12, saturation: 14, sharpen: 0.25 }),
+  makeEffect('soc_food_appetize', 'Foodie Pop', 'Social Media', 'Warm appetizing contrast and juicy colors.', { temperature: 18, saturation: 32, contrast: 16, sharpen: 0.35 }),
+  makeEffect('soc_travel_reel', 'Travel Reel', 'Social Media', 'Teal-warm wanderlust grade for Reels and Shorts.', { temperature: 16, saturation: 24, contrast: 18, shadowsTint: '#0e7490', tintStrength: 0.16 }),
+  makeEffect('soc_street_urban', 'Street Hype', 'Social Media', 'Punchy urban asphalt contrast and cool shadows.', { contrast: 30, saturation: -8, temperature: -14, sharpen: 0.42 }),
+  makeEffect('soc_aesthetic_cafe', 'Cafe Aesthetic', 'Social Media', 'Cozy warm brown-cream lifestyle grade.', { temperature: 26, sepia: 16, contrast: -6, brightness: 6, grain: 0.14 }),
+  makeEffect('soc_fitness_grit', 'Fitness Grit', 'Social Media', 'High-clarity athletic definition.', { contrast: 34, sharpen: 0.65, saturation: -12, vignette: 0.24 }),
+  makeEffect('soc_unboxing_studio', 'Tech Unboxing', 'Social Media', 'Neutral clean studio lighting with sharp edges.', { brightness: 8, contrast: 14, sharpen: 0.5, temperature: -6 }),
+  makeEffect('soc_sunset_story', 'Story Sunset', 'Social Media', 'Warm gradient glow built for vertical stories.', { temperature: 32, glow: 0.28, saturation: 22, contrast: 10 }),
+  makeEffect('soc_minimal_chic', 'Minimal Chic', 'Social Media', 'Muted luxury tones with clean whites.', { saturation: -26, brightness: 10, contrast: 10 }),
+  makeEffect('soc_gaming_vibrant', 'Gaming Neon Pop', 'Social Media', 'Ultra-vivid saturation and sharp UI clarity.', { saturation: 46, contrast: 24, sharpen: 0.45, glow: 0.2 }),
+
+  // 13. Professional Colour & Creative (15)
+  makeEffect('pro_bleach_bypass', 'Bleach Bypass', 'Professional Colour', 'Silver-retention cinema process with stark contrast.', { saturation: -52, contrast: 44, sharpen: 0.3, vignette: 0.25 }),
+  makeEffect('pro_cross_process', 'Cross Process', 'Professional Colour', 'Chemical film shift with cyan shadows and yellow highs.', { shadowsTint: '#0891b2', highlightsTint: '#facc15', tintStrength: 0.26, contrast: 22, saturation: 18 }),
+  makeEffect('pro_rich_black', 'Rich Black', 'Professional Colour', 'Deep calibrated blacks without crushing midtones.', { contrast: 26, brightness: -5, saturation: 8 }),
+  makeEffect('pro_clean_white', 'Clean Commercial', 'Professional Colour', 'Bright studio commercial clarity.', { brightness: 14, contrast: 12, saturation: 6, sharpen: 0.3 }),
+  makeEffect('pro_cool_shadows', 'Cool Shadows', 'Professional Colour', 'Subtle slate-blue shadow split tone.', { shadowsTint: '#1e3a8a', tintStrength: 0.22, contrast: 14 }),
+  makeEffect('pro_warm_highlights', 'Warm Highlights', 'Professional Colour', 'Golden cream highlights over neutral shadows.', { highlightsTint: '#fbbf24', tintStrength: 0.24, contrast: 12 }),
+  makeEffect('pro_posterize_pop', 'Pop Posterize', 'Professional Colour', 'Quantized graphic poster color bands.', { posterize: 5, saturation: 30, contrast: 20 }),
+  makeEffect('pro_solarize_art', 'Solarize', 'Professional Colour', 'Darkroom Sabattier tonal inversion.', { solarize: 0.85, contrast: 24 }),
+  makeEffect('pro_invert_neg', 'Film Negative', 'Professional Colour', 'Full RGB color negative inversion.', { invert: 1 }),
+  makeEffect('pro_thermal_ir', 'Thermal Vision', 'Professional Colour', 'Infrared heat-map false color palette.', { thermal: 1, contrast: 20 }),
+  makeEffect('pro_blueprint_cad', 'Cyanotype Blueprint', 'Professional Colour', 'Architectural cobalt-blue technical print.', { blueprint: 1, contrast: 24 }),
+  makeEffect('pro_comic_halftone', 'Halftone Print', 'Professional Colour', 'Comic-book dot matrix screen pattern.', { halftone: 0.78, contrast: 28, saturation: 22 }),
+  makeEffect('pro_pencil_sketch', 'Pencil Sketch', 'Professional Colour', 'High-contrast edge detection charcoal sketch.', { edgeDetect: 0.9, grayscale: 1, contrast: 35 }),
+  makeEffect('pro_infrared_aero', 'Aerochrome IR', 'Professional Colour', 'Surreal crimson-magenta infrared foliage shift.', { hue: 145, saturation: 48, contrast: 22 }),
+  makeEffect('pro_muted_editorial', 'Muted Editorial', 'Professional Colour', 'Refined low-saturation documentary finish.', { saturation: -34, contrast: 10, brightness: 4 }),
+];
